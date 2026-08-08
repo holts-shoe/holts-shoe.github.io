@@ -1,0 +1,417 @@
+---
+import StudyLayout from "../../layouts/StudyLayout.astro";
+import {
+  aiAnecdotesDescription,
+  aiAnecdotesReviewed,
+  anecdotes,
+} from "../../data/ai-anecdotes";
+
+const sourceDomain = (source: string) =>
+  new URL(source).hostname.replace(/^www\./, "");
+---
+
+<StudyLayout title="AI Anecdotes Timeline" description={aiAnecdotesDescription}>
+  <div class="table-study">
+    <a class="site-mark" href="/" aria-label="holts-shoe home">
+      <svg viewBox="0 0 32 32" role="img" aria-hidden="true">
+        <path d="M6 3v26M6 17c3-5 12-5 12 3v9M23 29h5"></path>
+      </svg>
+    </a>
+    <a class="site-name" href="/">holts-shoe</a>
+
+    <main>
+      <header>
+        <dl>
+          <div>
+            <dt>File:</dt>
+            <dd>AI_ANECDOTES.txt</dd>
+          </div>
+          <div>
+            <dt>Description:</dt>
+            <dd>{aiAnecdotesDescription}</dd>
+          </div>
+          <div>
+            <dt>Date:</dt>
+            <dd>{aiAnecdotesReviewed}</dd>
+          </div>
+        </dl>
+      </header>
+
+      <div class="table-wrap">
+        <table>
+          <caption>AI anecdotes by date</caption>
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Date</th>
+              <th scope="col">Tag</th>
+              <th scope="col">Title / discovery</th>
+              <th scope="col">Link</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              anecdotes.map((item, index) => (
+                <tr tabindex="0" aria-label={`${item.title}. Focus or hover to reveal description.`}>
+                  <td class="number" data-label="#">
+                    {String(index + 1).padStart(2, "0")}
+                  </td>
+                  <td class="date" data-label="Date">
+                    <time datetime={item.date}>{item.date}</time>
+                  </td>
+                  <td data-label="Tag">
+                    <span class:list={["tag", item.category.toLowerCase()]}>
+                      {item.category === "Mathematics" ? "Math" : item.category}
+                    </span>
+                  </td>
+                  <td class="discovery" data-label="Title / discovery">
+                    <h1>{item.title}</h1>
+                    <p>{item.description}</p>
+                  </td>
+                  <td class="link" data-label="Link">
+                    <a href={item.source} target="_blank" rel="noopener noreferrer">
+                      {sourceDomain(item.source)} <span aria-hidden="true">↗</span>
+                    </a>
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+</StudyLayout>
+
+<style is:global>
+  :root {
+    color-scheme: only light;
+    font-family: Consolas, "Liberation Mono", Menlo, Monaco, "Courier New", monospace;
+    font-synthesis: none;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    background: #f7f7f4;
+    color: #1c2430;
+    margin: 0;
+    min-height: 100%;
+  }
+
+  a {
+    color: inherit;
+    text-underline-offset: 0.18em;
+  }
+
+  .table-study {
+    min-height: 100vh;
+  }
+
+  .site-mark,
+  .site-name {
+    position: fixed;
+    z-index: 3;
+  }
+
+  .site-mark {
+    height: 1.9rem;
+    left: 2.5rem;
+    top: 2.5rem;
+    width: 1.9rem;
+  }
+
+  .site-mark svg {
+    display: block;
+    fill: none;
+    height: 100%;
+    stroke: #087f6d;
+    stroke-linecap: square;
+    stroke-width: 3;
+    width: 100%;
+  }
+
+  .site-name {
+    color: #5e6978;
+    font-size: 0.72rem;
+    letter-spacing: 0.055em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .site-name {
+    bottom: 2.5rem;
+    left: 2.5rem;
+  }
+
+  main {
+    margin: 0 auto;
+    max-width: 1500px;
+    padding: 2.5rem 7.5rem 6rem;
+  }
+
+  header {
+    border-bottom: 1px solid #cfd4db;
+    margin-bottom: 1.75rem;
+    padding: 0.25rem 0 1.5rem;
+  }
+
+  dl {
+    display: grid;
+    font-size: 0.82rem;
+    gap: 0.5rem 2rem;
+    grid-template-columns: 15rem minmax(20rem, 1fr) 15rem;
+    line-height: 1.45;
+    margin: 0;
+  }
+
+  dl div {
+    display: grid;
+    gap: 0.65rem;
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  dt,
+  dd {
+    margin: 0;
+  }
+
+  dt {
+    color: #788391;
+  }
+
+  dd {
+    overflow-wrap: anywhere;
+  }
+
+  .table-wrap {
+    background: #fff;
+    border: 1px solid #ccd2da;
+    border-radius: 0.65rem;
+    overflow: hidden;
+  }
+
+  table {
+    border-collapse: collapse;
+    table-layout: fixed;
+    width: 100%;
+  }
+
+  caption {
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    position: absolute;
+    width: 1px;
+  }
+
+  th {
+    background: #eef0f3;
+    color: #536071;
+    font-size: 0.78rem;
+    letter-spacing: 0.035em;
+    padding: 0.9rem 1rem;
+    text-align: left;
+    text-transform: uppercase;
+  }
+
+  th:nth-child(1) { width: 4rem; }
+  th:nth-child(2) { width: 9rem; }
+  th:nth-child(3) { width: 9rem; }
+  th:nth-child(5) { width: 11rem; }
+
+  td {
+    border-top: 1px solid #e0e3e8;
+    padding: 1rem;
+    vertical-align: middle;
+  }
+
+  tbody tr:first-child td {
+    border-top-color: #ccd2da;
+  }
+
+  tbody tr {
+    transition: background 80ms ease;
+  }
+
+  tbody tr:hover,
+  tbody tr:focus,
+  tbody tr:focus-within {
+    background: #f2f7fd;
+    outline: none;
+  }
+
+  tbody tr:focus-visible {
+    box-shadow: inset 3px 0 #1668c7;
+  }
+
+  .number,
+  .date {
+    color: #66758a;
+    font-size: 0.8rem;
+  }
+
+  .tag {
+    border: 1px solid;
+    border-radius: 0.28rem;
+    display: inline-block;
+    font-size: 0.72rem;
+    padding: 0.2rem 0.45rem;
+    text-transform: uppercase;
+  }
+
+  .tag.mathematics {
+    background: #e4eeff;
+    border-color: #a6c4fa;
+    color: #1c5caf;
+  }
+
+  .tag.security {
+    background: #ffe9ea;
+    border-color: #f2b3b8;
+    color: #b4232f;
+  }
+
+  .discovery h1 {
+    color: #111;
+    font-size: 0.94rem;
+    line-height: 1.35;
+    margin: 0 0 0.35rem;
+  }
+
+  .discovery p {
+    color: #354151;
+    font-size: 0.8rem;
+    line-height: 1.45;
+    max-height: 0;
+    margin: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 160ms ease, margin 160ms ease, opacity 120ms ease;
+  }
+
+  tbody tr:hover .discovery p,
+  tbody tr:focus .discovery p,
+  tbody tr:focus-within .discovery p {
+    margin-top: 0.4rem;
+    max-height: 20rem;
+    opacity: 1;
+  }
+
+  .link a {
+    color: #344154;
+    font-size: 0.8rem;
+    overflow-wrap: anywhere;
+  }
+
+  .link span {
+    color: #8792a0;
+    text-decoration: none;
+  }
+
+  @media (max-width: 1100px) {
+    main {
+      padding-left: 5rem;
+      padding-right: 5rem;
+    }
+
+    dl {
+      grid-template-columns: 1fr;
+    }
+
+    th:nth-child(3) { width: 7rem; }
+    th:nth-child(5) { width: 9rem; }
+  }
+
+  @media (max-width: 760px) {
+    .site-mark {
+      position: absolute;
+      top: 1.4rem;
+    }
+
+    .site-mark {
+      left: 1.25rem;
+    }
+
+    .site-name {
+      display: none;
+    }
+
+    main {
+      padding: 5.25rem 1rem 3rem;
+    }
+
+    header {
+      margin-bottom: 1.25rem;
+    }
+
+    dl {
+      font-size: 0.78rem;
+    }
+
+    dl div {
+      grid-template-columns: 6.5rem minmax(0, 1fr);
+    }
+
+    .table-wrap {
+      border-radius: 0;
+      border-width: 1px 0;
+      overflow: visible;
+    }
+
+    table,
+    tbody {
+      display: block;
+    }
+
+    thead {
+      display: none;
+    }
+
+    tr {
+      border-bottom: 1px solid #d8dde4;
+      display: grid;
+      gap: 0.65rem 1rem;
+      grid-template-columns: 2rem 7rem 1fr;
+      padding: 1.25rem 0;
+    }
+
+    tr:last-child {
+      border-bottom: 0;
+    }
+
+    td,
+    tbody tr:first-child td {
+      border: 0;
+      padding: 0;
+    }
+
+    .number { grid-column: 1; }
+    .date { grid-column: 2; }
+    td:nth-child(3) { grid-column: 3; }
+
+    .discovery,
+    .link {
+      grid-column: 2 / 4;
+    }
+
+    .discovery h1 {
+      font-size: 1rem;
+    }
+
+    .discovery p,
+    .link a {
+      font-size: 0.83rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    tbody tr,
+    .discovery p {
+      transition: none;
+    }
+  }
+</style>

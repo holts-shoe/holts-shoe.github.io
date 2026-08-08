@@ -1,0 +1,17 @@
+#!/bin/sh
+set -eu
+
+docker run --rm --init \
+  --user "$(id -u):$(id -g)" \
+  --env HOME=/tmp \
+  --env ASTRO_TELEMETRY_DISABLED=1 \
+  --publish 4321:4321 \
+  --volume "$PWD:/app" \
+  --workdir /app \
+  node:24-bookworm-slim \
+  sh -c '
+    if [ ! -x node_modules/.bin/astro ]; then
+      npm install
+    fi
+    exec node_modules/.bin/astro dev --host 0.0.0.0 --ignore-lock
+  '

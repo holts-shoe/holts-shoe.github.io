@@ -1,0 +1,109 @@
+:root {
+  color-scheme: light;
+  font-family: Consolas, "Liberation Mono", Menlo, Monaco, "Courier New", monospace;
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: #f7f7f4;
+  color: #1c2430;
+  margin: 0;
+  min-height: 100vh;
+}
+
+a {
+  color: #0969da;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.site-mark,
+.site-name {
+  position: fixed;
+  z-index: 3;
+}
+
+.site-mark {
+  height: 1.9rem;
+  left: 2.5rem;
+  top: 2.5rem;
+  width: 1.9rem;
+}
+
+.site-mark svg {
+  display: block;
+  fill: none;
+  height: 100%;
+  stroke: #087f6d;
+  stroke-linecap: square;
+  stroke-width: 3;
+  width: 100%;
+}
+
+.site-name {
+  bottom: 2.5rem;
+  color: #5e6978;
+  font-size: 0.72rem;
+  left: 2.5rem;
+  letter-spacing: 0.055em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.home-page {
+  margin: 0 auto;
+  max-width: 760px;
+  padding: clamp(8rem, 22vh, 13rem) 1.5rem 7rem;
+}
+
+.home-page h1 {
+  font-size: clamp(2.5rem, 8vw, 5.5rem);
+  letter-spacing: -0.065em;
+  line-height: 0.95;
+  margin: 0 0 3rem;
+}
+
+.home-page nav {
+  border-top: 1px solid #cfd4db;
+}
+
+.home-page nav a {
+  align-items: center;
+  border-bottom: 1px solid #cfd4db;
+  color: #1261bd;
+  display: flex;
+  font-size: 1rem;
+  font-weight: 700;
+  justify-content: space-between;
+  padding: 1rem 0;
+  text-decoration: none;
+}
+
+.home-page nav a::after {
+  color: #8792a0;
+  content: "→";
+}
+
+@media (max-width: 760px) {
+  .site-mark {
+    left: 1.25rem;
+    position: absolute;
+    top: 1.4rem;
+  }
+
+  .site-name {
+    bottom: 1.25rem;
+    left: 1.25rem;
+  }
+
+  .home-page {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+}

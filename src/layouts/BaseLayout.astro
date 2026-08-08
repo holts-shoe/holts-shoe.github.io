@@ -1,0 +1,33 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const canonicalUrl = Astro.site
+  ? new URL(Astro.url.pathname, Astro.site)
+  : Astro.url;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="site-mark" href="/" aria-label="holts-shoe home">
+      <svg viewBox="0 0 32 32" role="img" aria-hidden="true">
+        <path d="M6 3v26M6 17c3-5 12-5 12 3v9M23 29h5"></path>
+      </svg>
+    </a>
+    <a class="site-name" href="/">holts-shoe</a>
+    <slot />
+  </body>
+</html>
